@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infographie : Découvrir Silae Paie</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 40vh;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .feature-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            background-color: #ffffff;
+            border: 2px solid #0056b3; /* Darker blue for borders */
+            color: #0056b3;
+            font-weight: 600;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            transition: transform 0.2s;
+            cursor: pointer;
+        }
+        .feature-item:hover {
+            transform: translateY(-5px);
+        }
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.4);
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background-color: #fefefe;
+            margin: auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%;
+            max-width: 700px;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            position: relative;
+        }
+        .close-button {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            position: absolute;
+            top: 10px;
+            right: 20px;
+        }
+        .close-button:hover,
+        .close-button:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .quiz-option {
+            background-color: #e0f2f7; /* Light blue */
+            border: 1px solid #b3e0ed;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+        .quiz-option:hover {
+            background-color: #b3e0ed;
+            border-color: #8cd1e6;
+        }
+        .quiz-option.selected {
+            background-color: #8cd1e6;
+            border-color: #5bc4e0;
+        }
+        .quiz-option.correct {
+            background-color: #a7f3d0; /* Green */
+            border-color: #34d399;
+        }
+        .quiz-option.incorrect {
+            background-color: #fecaca; /* Red */
+            border-color: #ef4444;
+        }
+        .path-step {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            background-color: #fff;
+            border: 2px solid #f97316; /* Orange border */
+            color: #f97316; /* Orange text */
+            font-weight: 600;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            transition: transform 0.2s;
+        }
+        .path-step:hover {
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+<body class="text-[#0056b3]"> <!-- Main text color: Silae blue -->
+
+    <div class="container mx-auto p-4 md:p-8">
+        
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold text-[#0056b3] mb-2">Infographie : Découvrir Silae Paie 🚀</h1>
+            <p class="text-lg text-[#6a0dad]">La solution de paie et RH préférée des experts-comptables et des PME.</p>
+        </header>
+
+        <main class="space-y-12">
+
+            <section id="presentation">
+                <h2 class="text-3xl font-bold text-center mb-8 text-[#0056b3]">1. My Silae : La Paie 100% Digitalisée ✨</h2>
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <p class="mb-6 text-center text-gray-700">My Silae, c'est la solution de paie et RH leader sur le marché, conçue pour simplifier, automatiser et sécuriser la gestion sociale des entreprises. Elle est reconnue pour sa capacité à s'adapter aux besoins des TPE, PME et experts-comptables, en offrant une conformité légale et conventionnelle inégalée.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                        <div class="p-4 bg-blue-50 rounded-lg shadow-sm">
+                            <span class="text-4xl mb-2 block">🥇</span>
+                            <p class="font-semibold text-lg">N°1 du Marché</p>
+                            <p class="text-sm text-gray-600">Solution de paie préférée.</p>
+                        </div>
+                        <div class="p-4 bg-blue-50 rounded-lg shadow-sm">
+                            <span class="text-4xl mb-2 block">🎯</span>
+                            <p class="font-semibold text-lg">Cible : TPE, PME & Experts-Comptables</p>
+                            <p class="text-sm text-gray-600">Adaptée à divers besoins.</p>
+                        </div>
+                        <div class="p-4 bg-blue-50 rounded-lg shadow-sm">
+                            <span class="text-4xl mb-2 block">⚡</span>
+                            <p class="font-semibold text-lg">Déploiement en 2 Clics</p>
+                            <p class="text-sm text-gray-600">Rapidité et efficacité.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <hr class="border-t-2 border-[#f97316] my-12"> <!-- Orange separator -->
+
+            <section id="features">
+                <h2 class="text-3xl font-bold text-center mb-8 text-[#6a0dad]">2. Fonctionnalités Clés de My Silae 🛠️</h2>
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <p class="mb-6 text-center text-gray-700">My Silae offre une suite complète d'outils pour gérer l'intégralité du processus de paie et des ressources humaines, de la production des bulletins à la gestion du cycle de vie des collaborateurs.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div class="feature-item" id="openPaieModal">
+                            <span class="text-3xl mr-3">💰</span>
+                            <div class="flex-1">Production & Validation des Bulletins de Paie</div>
+                        </div>
+                        <div class="feature-item" id="openDistributionModal">
+                            <span class="text-3xl mr-3">📬</span>
+                            <div class="flex-1">Distribution des Bulletins de Paie</div>
+                        </div>
+                        <div class="feature-item" id="openCongesAbsencesModal">
+                            <span class="text-3xl mr-3">🏖️</span>
+                            <div class="flex-1">Gestion des Congés & Absences</div>
+                        </div>
+                        <div class="feature-item" id="openTeletravailModal">
+                            <span class="text-3xl mr-3">🏡</span>
+                            <div class="flex-1">Gestion du Télétravail</div>
+                        </div>
+                        <div class="feature-item" id="openArretsTravailModal">
+                            <span class="text-3xl mr-3">🤒</span>
+                            <div class="flex-1">Gestion des Arrêts de Travail</div>
+                        </div>
+                        <div class="feature-item" id="openVariablesPaieModal">
+                            <span class="text-3xl mr-3">🔢</span>
+                            <div class="flex-1">Saisie des Variables de Paie</div>
+                        </div>
+                        <div class="feature-item" id="openEntretiensModal">
+                            <span class="text-3xl mr-3">🗣️</span>
+                            <div class="flex-1">Entretiens & Évaluations Collaborateurs</div>
+                        </div>
+                        <div class="feature-item" id="openGestionSalariesModal">
+                            <span class="text-3xl mr-3">🧑‍🤝‍🧑</span>
+                            <div class="flex-1">Gestion des Salariés (On/Offboarding)</div>
+                        </div>
+                        <div class="feature-item" id="openSignatureModal">
+                            <span class="text-3xl mr-3">✍️</span>
+                            <div class="flex-1">Signature Électronique</div>
+                        </div>
+                        <div class="feature-item" id="openVisitesMedicalesModal">
+                            <span class="text-3xl mr-3">🩺</span>
+                            <div class="flex-1">Gestion des Visites Médicales</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <hr class="border-t-2 border-[#f97316] my-12">
+
+            <section id="benefits">
+                <h2 class="text-3xl font-bold text-center mb-8 text-[#0056b3]">3. Les Avantages de My Silae ✅</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-white rounded-lg shadow-lg p-6">
+                        <h3 class="text-2xl font-semibold mb-4 text-center">Optimisation & Sécurité</h3>
+                        <p class="mb-6 text-center text-gray-700">My Silae est conçue pour transformer la gestion de la paie en un processus fluide, automatisé et hautement sécurisé, libérant du temps pour les tâches à plus forte valeur ajoutée.</p>
+                        <ul class="list-disc list-inside space-y-3 text-gray-800">
+                            <li><strong>Automatisation :</strong> Collecte de données et intégration des éléments pour une paie fiable et sans erreurs. 🤖</li>
+                            <li><strong>Conformité :</strong> Gestion de 900 conventions collectives modélisées et mises à jour chaque semaine. ⚖️</li>
+                            <li><strong>Sécurité :</strong> Solution 100% conforme au RGPD. 🔒</li>
+                            <li><strong>Productivité :</strong> Accélère la production des bulletins et la gestion RH. 📈</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-lg p-6">
+                        <h3 class="text-2xl font-semibold mb-4 text-center">My Silae en Chiffres Clés 📈</h3>
+                        <p class="mb-6 text-center text-gray-700">La performance et la popularité de Silae se reflètent dans ces indicateurs clés qui démontrent son impact sur le marché français de la paie.</p>
+                        <div class="chart-container">
+                            <canvas id="silaeStatsChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <hr class="border-t-2 border-[#f97316] my-12">
+
+            <section id="lifecycle">
+                <h2 class="text-3xl font-bold text-center mb-8 text-[#6a0dad]">4. Le Cycle de Vie du Salarié avec My Silae 🔄</h2>
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <p class="mb-6 text-center text-gray-700">My Silae accompagne l'entreprise et le salarié à chaque étape de son parcours professionnel, de son arrivée à son départ, en assurant la conformité et la fluidité des processus administratifs.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-5 items-center gap-4">
+                        <div class="path-step" id="openOnboardingModal">👋 Onboarding</div>
+                        <div class="text-4xl text-[#f97316] text-center transform md:rotate-0 rotate-90">&rarr;</div>
+                        <div class="path-step" id="openGestionQuotidienneModal">📊 Gestion Quotidienne Paie & RH</div>
+                        <div class="text-4xl text-[#f97316] text-center transform md:rotate-0 rotate-90">&rarr;</div>
+                        <div class="path-step" id="openOffboardingModal">🚪 Offboarding</div>
+                    </div>
+                    <p class="mt-6 text-center text-gray-600 text-sm">De la DPAE et formalités d'embauche, aux visites médicales, en passant par la gestion des bulletins et des absences, jusqu'aux documents de sortie avec signature électronique.</p>
+                </div>
+            </section>
+
+            <hr class="border-t-2 border-[#f97316] my-12">
+
+            <section id="quiz">
+                <h2 class="text-3xl font-bold text-center mb-8 text-[#f97316]">5. Quiz : Testez vos Connaissances sur Silae ! 🧠</h2>
+                <p class="mb-8 text-center text-gray-700">Mettez vos connaissances sur Silae à l'épreuve ! Chaque question est chronométrée. Obtenez au moins 80 % de bonnes réponses pour gagner une médaille. Bonne chance ! 🍀</p>
+                
+                <div id="quiz-container" class="bg-white rounded-lg shadow-lg p-6 max-w-2xl mx-auto">
+                    <div id="quiz-start-screen" class="text-center">
+                        <p class="text-lg mb-4">Le quiz contient 15 questions. Vous avez 45 secondes par question. Prêt(e) à relever le défi ?</p>
+                        <button id="start-quiz-btn" class="bg-[#f97316] hover:bg-[#e05600] text-white font-bold py-2 px-6 rounded-lg shadow-md transition duration-300">Démarrer le Quiz ! 🚀</button>
+                    </div>
+
+                    <div id="quiz-question-screen" class="hidden">
+                        <div class="flex justify-between items-center mb-4">
+                            <p class="text-xl font-bold">Question <span id="current-question-number">1</span> / <span id="total-questions">15</span></p>
+                            <div class="text-2xl font-bold text-[#ef4444]">Temps: <span id="time-left">45</span>s ⏳</div>
+                        </div>
+                        <p id="quiz-question-text" class="text-lg font-semibold mb-6"></p>
+                        <div id="quiz-options" class="grid grid-cols-1 gap-4">
+                            <!-- Options will be loaded here -->
+                        </div>
+                        <button id="next-question-btn" class="mt-8 w-full bg-[#0056b3] hover:bg-[#003f8c] text-white font-bold py-2 px-4 rounded-lg shadow-md transition duration-300" disabled>Question Suivante</button>
+                    </div>
+
+                    <div id="quiz-results-screen" class="hidden text-center">
+                        <h3 class="text-2xl font-bold mb-4">Résultats du Quiz 🎉</h3>
+                        <p class="text-xl mb-2">Votre score : <span id="final-score" class="font-bold"></span> / 15</p>
+                        <p id="medal-message" class="text-2xl font-bold mb-6"></p>
+                        <button id="restart-quiz-btn" class="bg-[#f97316] hover:bg-[#e05600] text-white font-bold py-2 px-6 rounded-lg shadow-md transition duration-300">Recommencer le Quiz ! 🔄</button>
+                    </div>
+                </div>
+            </section>
+
+            <hr class="border-t-2 border-[#f97316] my-12">
+
+            <section id="useful-resources">
+                <h2 class="text-3xl font-bold text-center mb-8 text-[#f97316]">6. Ressources Utiles 🔗</h2>
+                <div class="bg-white rounded-lg shadow-lg p-6 text-center">
+                    <p class="mb-4 text-gray-700">Explorez ces ressources pour approfondir vos connaissances sur Silae Paie et la gestion de la paie :</p>
+                    <ul class="list-none space-y-3">
+                        <li>
+                            <a href="https://www.silae.fr/" target="_blank" class="text-[#0056b3] hover:text-[#003f8c] font-semibold text-lg flex items-center justify-center">
+                                <span class="text-2xl mr-2">🌐</span> Site Officiel Silae
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://app.studi.fr/v3/medialibrary/lib/modules?promotionId=1202&subjectId=44392" target="_blank" class="text-[#0056b3] hover:text-[#003f8c] font-semibold text-lg flex items-center justify-center">
+                                <span class="text-2xl mr-2">📚</span> Formation Studi (Module Paie)
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="text-center mt-12 py-4 text-sm text-gray-500">
+            Mathilde Martine PAISLEY l'énervante énervante 😉
+        </footer>
+    </div>
+
+    <!-- Modals for Features Section -->
+    <div id="paieModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" data-modal-id="paieModal">&times;</span>
+            <h3 class="text-2xl font-semibold mb-4 text-center text-[#0056b3]">Production & Validation des Bulletins de Paie 💰</h3>
+            <p class="mb-4 text-gray-700">My Silae <strong>automatise</strong> la production des bulletins de paie, de la collecte des variables à la validation finale. Le logiciel assure une paie <strong>fiable et sans erreurs</strong>, en intégrant les spécificités légales et conventionnelles. C'est le cœur de la solution pour une gestion sereine de la paie.</p>
+        </div>
+    </div>
+
+    <div id="distributionModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" data-modal-id="distributionModal">&times;</span>
+            <h3 class="text-2xl font-semibold mb-4 text-center text-[#0056b3]">Distribution des Bulletins de Paie 📬</h3>
+            <p class="mb-4 text-gray-700">Une fois validés, les bulletins peuvent être distribués aux salariés de manière <strong>dématérialisée et sécurisée</strong>. Cela simplifie considérablement les processus administratifs, réduit l'usage du papier et garantit la <strong>confidentialité</strong> des données, tout en offrant un accès facile aux employés.</p>
+        </div>
+    </div>
+
+    <div id="congesAbsencesModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" data-modal-id="congesAbsencesModal">&times;</span>
+            <h3 class="text-2xl font-semibold mb-4 text-center text-[#0056b3]">Gestion des Congés & Absences 🏖️</h3>
+            <p class="mb-4 text-gray-700">My Silae permet de gérer <strong>efficacement</strong> tous les types de congés (payés, RTT, ancienneté) et d'absences (maladie, maternité, paternité, etc.). Le logiciel calcule <strong>automatiquement</strong> les droits, les soldes et les retenues, assurant la conformité avec les règles en vigueur et les conventions collectives.</p>
+        </div>
+    </div>
+
+    <div id="teletravailModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" data-modal-id="teletravailModal">&times;</span>
+            <h3 class="text-2xl font-semibold mb-4 text-center text-[#0056b3]">Gestion du Télétravail 🏡</h3>
+            <p class="mb-4 text-gray-700">Le module de gestion du télétravail aide les entreprises à <strong>organiser et suivre</strong> le travail à distance de leurs collaborateurs. Il assure la <strong>conformité</strong> avec les accords de télétravail et la législation en vigueur, facilitant ainsi l'administration des modes de travail hybrides.</p>
+        </div>
+    </div>
+
+    <div id="arretsTravailModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" data-modal-id="arretsTravailModal">&times;</span>
+            <h3 class="text-2xl font-semibold mb-4 text-center text-[#0056b3]">Gestion des Arrêts de Travail 🤒</h3>
+            <p class="mb-4 text-gray-700">Ce module simplifie la gestion des arrêts maladie, accidents du travail ou autres. Il <strong>automatise</strong> le calcul des indemnités journalières (IJSS), le suivi administratif et la génération des déclarations associées, assurant un traitement rapide et conforme des absences pour maladie.</p>
+        </div>
+    </div>
+
+    <div id="variablesPaieModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" data-modal-id="variablesPaieModal">&times;</span>
+            <h3 class="text-2xl font-semibold mb-4 text-center text-[#0056b3]">Saisie des Variables de Paie 🔢</h3>
+            <p class="mb-4 text-gray-700">My Silae facilite la <strong>saisie des éléments variables de paie</strong> qui fluctuent d'un mois à l'autre (primes, heures supplémentaires, avantages en nature, remboursements de frais, etc.). Cette saisie est <strong>intuitive</strong> et directement intégrée au processus de calcul, garantissant la justesse du salaire brut et net.</p>
+        </div>
+    </div>
+
+    <div id="entretiensModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" data-modal-id="entretiensModal">&times;</span>
+            <h3 class="text-2xl font-semibold mb-4 text-center text-[#0056b3]">Entretiens & Évaluations Collaborateurs 🗣️</h3>
+            <p class="mb-4 text-gray-700">Au-delà de la paie, My Silae propose des outils pour la <strong>gestion des ressources humaines</strong>, incluant le suivi des entretiens annuels, des entretiens professionnels et des évaluations de performance. Cela aide à la gestion des carrières et au développement des compétences des équipes.</p>
+        </div>
+    </div>
+
+    <div id="gestionSalariesModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" data-modal-id="gestionSalariesModal">&times;</span>
+            <h3 class="text-2xl font-semibold mb-4 text-center text-[#0056b3]">Gestion des Salariés (On/Offboarding) 🧑‍🤝‍🧑</h3>
+            <p class="mb-4 text-gray-700">My Silae gère le <strong>cycle de vie complet des salariés</strong>, de leur <strong>onboarding</strong> (Déclaration Préalable à l'Embauche - DPAE, formalités d'embauche, visites médicales) à leur <strong>offboarding</strong> (documents de sortie comme le certificat de travail, le solde de tout compte, l'attestation Pôle Emploi, avec signature électronique). Cela assure une transition fluide et conforme.</p>
+        </div>
+    </div>
+
+    <div id="signatureModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" data-modal-id="signatureModal">&times;</span>
+            <h3 class="text-2xl font-semibold mb-4 text-center text-[#0056b3]">Signature Électronique ✍️</h3>
+            <p class="mb-4 text-gray-700">La fonctionnalité de <strong>signature électronique</strong> intégrée simplifie la validation des documents RH et de paie. Elle garantit leur <strong>authenticité, leur intégrité et leur conformité légale</strong>, accélérant les processus administratifs et réduisant l'utilisation du papier.</p>
+        </div>
+    </div>
+
+    <div id="visitesMedicalesModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" data-modal-id="visitesMedicalesModal">&times;</span>
+            <h3 class="text-2xl font-semibold mb-4 text-center text-[#0056b3]">Gestion des Visites Médicales 🩺</h3>
+            <p class="mb-4 text-gray-700">Le suivi et la planification des <strong>visites médicales obligatoires</strong> sont facilités par My Silae. Le module permet de gérer les convocations, les attestations et les échéances, assurant la <strong>conformité</strong> de l'entreprise avec la législation du travail et la santé de ses employés.</p>
+        </div>
+    </div>
+
+    <!-- Modals for Lifecycle Section -->
+    <div id="onboardingModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" data-modal-id="onboardingModal">&times;</span>
+            <h3 class="text-2xl font-semibold mb-4 text-center text-[#6a0dad]">Onboarding : L'Arrivée du Salarié 👋</h3>
+            <p class="mb-4 text-gray-700">L'onboarding est la phase d'intégration d'un nouveau salarié. My Silae facilite ce processus en gérant :</p>
+            <ul class="list-disc list-inside space-y-2 text-gray-600">
+                <li><strong>DPAE (Déclaration Préalable à l'Embauche) :</strong> Formalité obligatoire avant toute embauche.</li>
+                <li><strong>Formalités d'embauche :</strong> Contrat de travail, affiliations aux caisses, etc.</li>
+                <li><strong>Visites médicales :</strong> Planification et suivi des visites d'embauche.</li>
+            </ul>
+            <p class="mt-4 text-gray-700">Une intégration réussie commence par une gestion administrative fluide et conforme.</p>
+        </div>
+    </div>
+
+    <div id="gestionQuotidienneModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" data-modal-id="gestionQuotidienneModal">&times;</span>
+            <h3 class="text-2xl font-semibold mb-4 text-center text-[#6a0dad]">Gestion Quotidienne Paie & RH 📊</h3>
+            <p class="mb-4 text-gray-700">Cette phase couvre toutes les opérations récurrentes de la vie du salarié dans l'entreprise :</p>
+            <ul class="list-disc list-inside space-y-2 text-gray-600">
+                <li><strong>Gestion des bulletins de paie :</strong> Production, validation et distribution mensuelle.</li>
+                <li><strong>Saisie des variables de paie :</strong> Primes, heures, absences, etc.</li>
+                <li><strong>Gestion des congés et absences :</strong> Suivi des droits et des soldes.</li>
+                <li><strong>Déclarations sociales mensuelles :</strong> Génération et transmission de la DSN.</li>
+                <li><strong>Entretiens et évaluations :</strong> Suivi des performances et du développement.</li>
+            </ul>
+            <p class="mt-4 text-gray-700">My Silae centralise ces processus pour une gestion RH et paie optimisée au quotidien.</p>
+        </div>
+    </div>
+
+    <div id="offboardingModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" data-modal-id="offboardingModal">&times;</span>
+            <h3 class="text-2xl font-semibold mb-4 text-center text-[#6a0dad]">Offboarding : Le Départ du Salarié 🚪</h3>
+            <p class="mb-4 text-gray-700">L'offboarding concerne la gestion administrative du départ d'un salarié. My Silae simplifie la production des documents essentiels :</p>
+            <ul class="list-disc list-inside space-y-2 text-gray-600">
+                <li><strong>Certificat de travail :</strong> Atteste de l'emploi du salarié.</li>
+                <li><strong>Solde de tout compte :</strong> Détaille les sommes versées au départ.</li>
+                <li><strong>Attestation Pôle Emploi :</strong> Document nécessaire pour les droits au chômage.</li>
+                <li><strong>Signature électronique :</strong> Pour valider rapidement et légalement ces documents.</li>
+            </ul>
+            <p class="mt-4 text-gray-700">Une gestion rigoureuse de l'offboarding assure la conformité et une séparation professionnelle sereine.</p>
+        </div>
+    </div>
+
+    <script>
+        // Utilisation d'un drapeau global pour s'assurer que le script n'est exécuté qu'une seule fois
+        if (!window.silaeInfographicInitialized) {
+            window.silaeInfographicInitialized = true;
+
+            // Palette de couleurs inspirée de Silae (bleus, verts, accents vifs)
+            const silaePalette = ['#0056b3', '#6a0dad', '#f97316', '#ef4444', '#34d399', '#8b5cf6', '#fbbf24'];
+
+            function wrapLabel(str) {
+                const maxLength = 16;
+                if (str.length <= maxLength) {
+                    return str;
+                }
+                const words = str.split(' ');
+                let lines = [];
+                let currentLine = '';
+                words.forEach(word => {
+                    if ((currentLine + word).length > maxLength) {
+                        lines.push(currentLine.trim());
+                        currentLine = '';
+                    }
+                    currentLine += word + ' ';
+                });
+                lines.push(currentLine.trim());
+                return lines;
+            }
+
+            const tooltipTitleCallback = (tooltipItems) => {
+                const item = tooltipItems[0];
+                let label = item.chart.data.labels[item.dataIndex];
+                if (Array.isArray(label)) {
+                    return label.join(' ');
+                } else {
+                    return label;
+                }
+            };
+
+            // Chart pour Silae en Chiffres Clés
+            const silaeStatsCtx = document.getElementById('silaeStatsChart').getContext('2d');
+            new Chart(silaeStatsCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Bulletins de paie / mois', 'Conventions Collectives', 'Leader Experts-Comptables'].map(wrapLabel),
+                    datasets: [{
+                        label: 'Impact Silae',
+                        data: [7.5, 900, 1], // 7.5 millions, 900 conventions, 1 pour leader
+                        backgroundColor: [silaePalette[2], silaePalette[0], silaePalette[1]], // Orange, Blue, Purple
+                        borderColor: '#FFFFFF',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                title: tooltipTitleCallback,
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed.y !== null) {
+                                        if (context.dataIndex === 0) {
+                                            label += context.parsed.y + ' millions';
+                                        } else if (context.dataIndex === 1) {
+                                            label += context.parsed.y;
+                                        } else {
+                                            label += 'Depuis 2018';
+                                        }
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            grid: {
+                                color: '#e0e0e0'
+                            }
+                        },
+                        y: {
+                            display: false // Hide Y axis as values are diverse
+                        }
+                    }
+                }
+            });
+
+            // Fonctions pour ouvrir/fermer les modales
+            function openModal(modalId) {
+                const modalElement = document.getElementById(modalId);
+                if (modalElement) {
+                    modalElement.style.display = "flex";
+                } else {
+                    console.error("Modal element not found for ID:", modalId);
+                }
+            }
+
+            function closeModal(modalId) {
+                const modalElement = document.getElementById(modalId);
+                if (modalElement) {
+                    modalElement.style.display = "none";
+                } else {
+                    console.error("Modal element not found for ID:", modalId);
+                }
+            }
+
+            // Attachement des événements après le chargement du DOM
+            document.addEventListener('DOMContentLoaded', () => {
+                // Modals for features section
+                const featureItems = document.querySelectorAll('.feature-item');
+                featureItems.forEach(item => {
+                    item.addEventListener('click', function() {
+                        const modalId = this.id.replace('open', ''); // Remove 'open' prefix
+                        // Convert first letter to lowercase to match modal IDs (e.g., paieModal, distributionModal)
+                        const finalModalId = modalId.charAt(0).toLowerCase() + modalId.slice(1);
+                        openModal(finalModalId);
+                    });
+                });
+
+                // Modals for lifecycle section
+                const pathSteps = document.querySelectorAll('.path-step');
+                pathSteps.forEach(item => {
+                    item.addEventListener('click', function() {
+                        const modalId = this.id.replace('open', ''); // Remove 'open' prefix
+                        // Convert first letter to lowercase to match modal IDs (e.g., onboardingModal)
+                        const finalModalId = modalId.charAt(0).toLowerCase() + modalId.slice(1);
+                        openModal(finalModalId);
+                    });
+                });
+
+                // Close buttons for all modals
+                const closeButtons = document.querySelectorAll('.close-button');
+                closeButtons.forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const modalId = btn.dataset.modalId;
+                        closeModal(modalId);
+                    });
+                });
+
+                // Close modal when clicking outside
+                window.addEventListener('click', function(event) {
+                    document.querySelectorAll('.modal').forEach(modal => {
+                        if (event.target == modal) {
+                            modal.style.display = "none";
+                        }
+                    });
+                });
+
+                // Logique du Quiz
+                const quizQuestions = [
+                    {
+                        question: "Quel est le nouveau nom de Silae Paie ?",
+                        options: ["a) Silae RH", "b) My Silae", "c) Silae Pro", "d) Silae Connect"],
+                        answer: "b) My Silae"
+                    },
+                    {
+                        question: "Combien de conventions collectives My Silae gère-t-il ?",
+                        options: ["a) 100", "b) 500", "c) 900", "d) 1200"],
+                        answer: "c) 900"
+                    },
+                    {
+                        question: "Quel est le principal avantage de My Silae pour la paie ?",
+                        options: ["a) Impression papier uniquement", "b) Automatisation et conformité", "c) Saisie manuelle intensive", "d) Nécessite des mises à jour manuelles"],
+                        answer: "b) Automatisation et conformité"
+                    },
+                    {
+                        question: "My Silae est-il conforme au RGPD ?",
+                        options: ["a) Non", "b) Oui, partiellement", "c) Oui, 100%", "d) Uniquement pour les grandes entreprises"],
+                        answer: "c) Oui, 100%"
+                    },
+                    {
+                        question: "Combien de bulletins de paie My Silae traite-t-il par mois ?",
+                        options: ["a) 1 million", "b) 7,5 millions", "c) 10 millions", "d) 500 000"],
+                        answer: "b) 7,5 millions"
+                    },
+                    {
+                        question: "My Silae est-il principalement destiné aux grands groupes ?",
+                        options: ["a) Oui, exclusivement", "b) Non, plutôt TPE/PME et experts-comptables", "c) Uniquement les experts-comptables", "d) Les associations uniquement"],
+                        answer: "b) Non, plutôt TPE/PME et experts-comptables"
+                    },
+                    {
+                        question: "Quelle fonctionnalité permet de valider les documents RH et de paie de manière sécurisée dans My Silae ?",
+                        options: ["a) L'envoi postal", "b) La signature électronique", "c) La validation orale", "d) L'approbation par email"],
+                        answer: "b) La signature électronique"
+                    },
+                    {
+                        question: "My Silae gère-t-il le cycle de vie complet des salariés ?",
+                        options: ["a) Non, seulement la paie", "b) Oui, de l'onboarding à l'offboarding", "c) Uniquement l'offboarding", "d) Uniquement l'onboarding"],
+                        answer: "b) Oui, de l'onboarding à l'offboarding"
+                    },
+                    {
+                        question: "Les conventions collectives dans My Silae sont-elles mises à jour régulièrement ?",
+                        options: ["a) Non, jamais", "b) Oui, annuellement", "c) Oui, chaque semaine", "d) Uniquement sur demande"],
+                        answer: "c) Oui, chaque semaine"
+                    },
+                    {
+                        question: "En combien de clics My Silae est-il présenté comme se déployant ?",
+                        options: ["a) Un clic", "b) Deux clics", "c) Cinq clics", "d) Dix clics"],
+                        answer: "b) Deux clics"
+                    },
+                    {
+                        question: "My Silae est-il un logiciel social préféré des experts-comptables depuis quelle année ?",
+                        options: ["a) 2015", "b) 2018", "c) 2020", "d) 2022"],
+                        answer: "b) 2018"
+                    },
+                    {
+                        question: "La gestion des visites médicales est-elle une fonctionnalité de My Silae ?",
+                        options: ["a) Non", "b) Oui", "c) Seulement pour les grandes entreprises", "d) Uniquement en option payante"],
+                        answer: "b) Oui"
+                    },
+                    {
+                        question: "My Silae permet-il la gestion du télétravail ?",
+                        options: ["a) Non", "b) Oui", "c) Uniquement pour les cadres", "d) Seulement en mode déconnecté"],
+                        answer: "b) Oui"
+                    },
+                    {
+                        question: "Quel est l'objectif principal de My Silae selon sa présentation ?",
+                        options: ["a) Remplacer les RH", "b) Digitaliser, optimiser et sécuriser la paie et les RH", "c) Gérer uniquement les congés", "d) Fournir des bulletins de paie uniquement"],
+                        answer: "b) Digitaliser, optimiser et sécuriser la paie et les RH"
+                    },
+                    {
+                        question: "La saisie des variables de paie est-elle une fonctionnalité de My Silae ?",
+                        options: ["a) Non", "b) Oui", "c) Seulement pour les paies complexes", "d) Uniquement via importation de fichiers"],
+                        answer: "b) Oui"
+                    }
+                ];
+
+                let currentQuestionIndex = 0;
+                let score = 0;
+                let timeLeft = 45;
+                let timerInterval;
+                let selectedOption = null;
+
+                const quizStartScreen = document.getElementById('quiz-start-screen');
+                const quizQuestionScreen = document.getElementById('quiz-question-screen');
+                const quizResultsScreen = document.getElementById('quiz-results-screen');
+                const startQuizBtn = document.getElementById('start-quiz-btn');
+                const nextQuestionBtn = document.getElementById('next-question-btn');
+                const restartQuizBtn = document.getElementById('restart-quiz-btn');
+                const currentQuestionNumberSpan = document.getElementById('current-question-number');
+                const totalQuestionsSpan = document.getElementById('total-questions');
+                const timeLeftSpan = document.getElementById('time-left');
+                const quizQuestionText = document.getElementById('quiz-question-text');
+                const quizOptionsDiv = document.getElementById('quiz-options');
+                const finalScoreSpan = document.getElementById('final-score');
+                const medalMessage = document.getElementById('medal-message');
+
+                totalQuestionsSpan.textContent = quizQuestions.length;
+
+                function startQuiz() {
+                    quizStartScreen.classList.add('hidden');
+                    quizQuestionScreen.classList.remove('hidden');
+                    currentQuestionIndex = 0;
+                    score = 0;
+                    loadQuestion();
+                }
+
+                function loadQuestion() {
+                    if (currentQuestionIndex < quizQuestions.length) {
+                        const questionData = quizQuestions[currentQuestionIndex];
+                        quizQuestionText.textContent = questionData.question;
+                        quizOptionsDiv.innerHTML = '';
+                        selectedOption = null;
+                        nextQuestionBtn.disabled = true;
+                        nextQuestionBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                        
+                        questionData.options.forEach(option => {
+                            const optionElement = document.createElement('div');
+                            optionElement.textContent = option;
+                            optionElement.classList.add('quiz-option');
+                            optionElement.addEventListener('click', () => selectOption(optionElement, option));
+                            quizOptionsDiv.appendChild(optionElement);
+                        });
+
+                        currentQuestionNumberSpan.textContent = currentQuestionIndex + 1;
+                        resetTimer();
+                        startTimer();
+                    } else {
+                        showResults();
+                    }
+                }
+
+                function selectOption(element, option) {
+                    if (selectedOption === null) { // Only allow selection if no option is chosen yet for this question
+                        selectedOption = option;
+                        // Remove selected class from all options
+                        Array.from(quizOptionsDiv.children).forEach(opt => opt.classList.remove('selected'));
+                        // Add selected class to the clicked option
+                        element.classList.add('selected');
+                        nextQuestionBtn.disabled = false;
+                        nextQuestionBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                    }
+                }
+
+                function checkAnswer() {
+                    clearInterval(timerInterval);
+                    const questionData = quizQuestions[currentQuestionIndex];
+                    const correctOptionElement = Array.from(quizOptionsDiv.children).find(
+                        opt => opt.textContent === questionData.answer
+                    );
+
+                    if (selectedOption === questionData.answer) {
+                        score++;
+                        if (correctOptionElement) {
+                            correctOptionElement.classList.add('correct');
+                        }
+                    } else {
+                        const selectedOptionElement = Array.from(quizOptionsDiv.children).find(
+                            opt => opt.textContent === selectedOption
+                        );
+                        if (selectedOptionElement) {
+                            selectedOptionElement.classList.add('incorrect');
+                        }
+                        if (correctOptionElement) {
+                            correctOptionElement.classList.add('correct');
+                        }
+                    }
+                    // Disable further clicks on options
+                    Array.from(quizOptionsDiv.children).forEach(opt => opt.style.pointerEvents = 'none');
+                    nextQuestionBtn.disabled = false;
+                    nextQuestionBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                }
+
+                function nextQuestion() {
+                    checkAnswer(); // Ensure answer is checked even if timer runs out or user clicks next
+                    currentQuestionIndex++;
+                    setTimeout(() => { // Small delay to show correct/incorrect styling
+                        loadQuestion();
+                    }, 1000);
+                }
+
+                function startTimer() {
+                    timeLeft = 45;
+                    timeLeftSpan.textContent = timeLeft;
+                    timerInterval = setInterval(() => {
+                        timeLeft--;
+                        timeLeftSpan.textContent = timeLeft;
+                        if (timeLeft <= 0) {
+                            clearInterval(timerInterval);
+                            checkAnswer(); // Check answer when time runs out
+                            setTimeout(() => { // Small delay to show correct/incorrect styling
+                                currentQuestionIndex++;
+                                loadQuestion();
+                            }, 1000);
+                        }
+                    }, 1000);
+                }
+
+                function resetTimer() {
+                    clearInterval(timerInterval);
+                    timeLeft = 45;
+                    timeLeftSpan.textContent = timeLeft;
+                }
+
+                function showResults() {
+                    quizQuestionScreen.classList.add('hidden');
+                    quizResultsScreen.classList.remove('hidden');
+                    finalScoreSpan.textContent = score;
+
+                    const percentage = (score / quizQuestions.length) * 100;
+                    if (percentage >= 80) {
+                        medalMessage.textContent = "Félicitations ! Vous avez gagné une médaille ! 🏅 Bravo !";
+                        medalMessage.classList.add('text-[#f97316]');
+                    } else {
+                        medalMessage.textContent = "Continuez à pratiquer ! 💪";
+                        medalMessage.classList.remove('text-[#f97316]');
+                    }
+                }
+
+                startQuizBtn.addEventListener('click', startQuiz);
+                nextQuestionBtn.addEventListener('click', nextQuestion);
+                restartQuizBtn.addEventListener('click', startQuiz); // Restart button also calls startQuiz
+            });
+        } // Fin de la condition d'initialisation
+    </script>
+</body>
+</html>
